@@ -323,8 +323,7 @@
       $("prompt").disabled = false; $("gerar").disabled = false;
       estado("", false);
       if (GERAL_REPO) mudarModo("geral"); else mudarModo("formas");
-      carregarHistorico();
-      window.scrollTo({ top: document.body.scrollHeight });
+      if (carregarHistorico()) window.scrollTo({ top: document.body.scrollHeight });
     } catch (e) {
       estado("could not load the model. Serve the page over HTTP instead of opening it as a local file.", false);
       console.error(e);

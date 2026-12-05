@@ -58,6 +58,15 @@ subs = {
 }
 for k, v in subs.items():
     html = html.replace("{{" + k + "}}", v)
+
+
+def icone(m):
+    """Coloca o SVG do icone direto no HTML, assim ele herda a cor do texto."""
+    svg = (RAIZ / "assets" / "ui" / "icons" / f"{m.group(1)}.svg").read_text().strip()
+    return re.sub(r'<svg [^>]*?(viewBox="[^"]+")[^>]*>', r'<svg class="i" \1 fill="none" aria-hidden="true">', svg, count=1).replace("\n", "")
+
+
+html = re.sub(r"\{\{ICON:([\w-]+)\}\}", icone, html)
 assert "{{" not in html, re.findall(r"\{\{\w+\}\}", html)
 (RAIZ / "index.html").write_text(html)
 print(f"index.html, {len(html) / 1e3:.0f} KB")

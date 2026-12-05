@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+
+<defs>
+ <radialGradient id="core" cx="35%" cy="25%" r="78%"><stop stop-color="#F9A7FF"/><stop offset=".2" stop-color="#C24EFF"/><stop offset=".56" stop-color="#5121D8"/><stop offset=".82" stop-color="#17105C"/><stop offset="1" stop-color="#090B2D"/></radialGradient>
+ <linearGradient id="rim" x1=".15" y1=".05" x2=".82" y2=".94"><stop stop-color="#FFB9F8"/><stop offset=".35" stop-color="#A33EFF"/><stop offset=".7" stop-color="#3B6CFF"/><stop offset="1" stop-color="#70D9FF"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+ <clipPath id="clip"><circle cx="128" cy="128" r="91"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="103" fill="#922BFF" opacity=".55" filter="url(#glow)"/>
+<circle cx="128" cy="128" r="91" fill="url(#core)" stroke="url(#rim)" stroke-width="5"/>
+<g clip-path="url(#clip)">
+ <path d="M30 111 C56 40 126 20 177 51 C218 76 222 135 185 169 C151 200 97 191 77 156 C60 127 80 91 111 84 C143 76 164 99 160 124" stroke="#F9B6FF" stroke-opacity=".55" stroke-width="5" fill="none"/>
+ <path d="M63 40 C112 62 142 101 139 143 C136 177 105 204 76 213" stroke="#9B73FF" stroke-opacity=".75" stroke-width="3" fill="none"/>
+ <ellipse cx="91" cy="54" rx="45" ry="21" fill="#FFD3FF" opacity=".22" transform="rotate(-25 91 54)"/>
+ <path d="M25 150 C75 119 130 116 190 151" stroke="#6A8CFF" stroke-opacity=".48" stroke-width="4" fill="none"/>
+</g>
+
+</svg>
