@@ -1,6 +1,9 @@
 // Interface. Carrega os pesos, distribui as imagens entre os nucleos e monta o feed de trabalhos.
 (() => {
   const $ = (id) => document.getElementById(id);
+  // a pagina rola dentro da area principal, nao na janela
+  const area = () => document.getElementById("rolagem") || document.scrollingElement;
+  const rolarFim = (suave = true) => setTimeout(() => area().scrollTo({ top: area().scrollHeight, behavior: suave ? "smooth" : "auto" }), 30);
   const NUC = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2)));
   const CHAVE = "minit2i.historico.v1";
   let cfg = null, tokenizador = null, trabalhadores = [], livres = [], fila = [], trabalhos = new Map(), contador = 0;
@@ -61,7 +64,7 @@
   function lembrarSessao(prompt) {
     const box = $("sessoes"); box.querySelector(".vazio-s")?.remove();
     const b = document.createElement("button"); b.type = "button"; b.textContent = prompt; b.title = prompt;
-    b.onclick = () => { $("prompt").value = prompt; $("prompt").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    b.onclick = () => { $("prompt").value = prompt; $("prompt").focus(); area().scrollTo({ top: area().scrollHeight, behavior: "smooth" }); };
     box.prepend(b);
     while (box.children.length > 14) box.lastChild.remove();
   }
@@ -242,7 +245,7 @@
     const { t, i } = aberto; $("caixa").hidden = true;
     if (t.dados.modelo === "geral") novoTrabalhoGeral(t.dados.prompt);
     else novoTrabalho(t.dados.prompt, t.cels[i].ctx.getImageData(0, 0, cfg.img, cfg.img).data);
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    rolarFim();
   };
 
   // historico local, so as imagens prontas, como PNG pequeno
@@ -284,7 +287,7 @@
   $("painel").onclick = (e) => e.stopPropagation();
   document.addEventListener("click", () => { $("painel").hidden = true; $("bt-ajustes").setAttribute("aria-expanded", "false"); });
   $("aba-galeria").onclick = () => $("galeria").scrollIntoView({ behavior: "smooth" });
-  $("aba-gerar").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth" }); $("prompt").focus(); };
+  $("aba-gerar").onclick = () => { rolarFim(); $("prompt").focus(); };
   document.querySelector("[data-foco]").onclick = (e) => { e.preventDefault(); $("prompt").focus(); };
   $("aba-formas").onclick = () => mudarModo("formas");
   $("aba-geral").onclick = () => mudarModo("geral");
@@ -296,7 +299,7 @@
     const p = $("prompt").value.trim() || surpresa();
     modo === "geral" ? novoTrabalhoGeral(p) : novoTrabalho(p);
     $("prompt").value = ""; $("prompt").style.height = "auto";
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    rolarFim();
   };
 
   async function iniciar() {
@@ -323,7 +326,7 @@
       $("prompt").disabled = false; $("gerar").disabled = false;
       estado("", false);
       if (GERAL_REPO) mudarModo("geral"); else mudarModo("formas");
-      if (carregarHistorico()) window.scrollTo({ top: document.body.scrollHeight });
+      if (carregarHistorico()) rolarFim(false);
     } catch (e) {
       estado("could not load the model. Serve the page over HTTP instead of opening it as a local file.", false);
       console.error(e);
