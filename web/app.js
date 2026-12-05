@@ -41,7 +41,7 @@
       treino: "Training", arquitetura: "Architecture", dados: "Data", estado: "Status", treinando: "Training now", estavel: "Stable",
       planejado: "Planned", progresso: "progress",
       cfgTit: "Settings", aba1: "General", aba2: "Generation", aba3: "Data", aba4: "About",
-      lingua: "Language", sons: "Interface sounds", volume: "Volume", ceu: "Animated starry sky", movimento: "Motion and effects",
+      lingua: "Language", sons: "Interface sounds", volume: "Volume", ceu: "Animated background", movimento: "Motion and effects",
       passosL: "Steps", passosD: "More steps give cleaner images and take longer.", guidanceL: "Guidance", guidanceD: "How strongly the image follows the prompt.",
       sementeL: "Seed", sementeD: "Leave empty for a random seed. The same seed repeats an image.", aleatoria: "random",
       armazenamento: "Stored on this device", limpar: "Delete every chat", limparConf: "Click again to delete everything", limpo: "All chats deleted",
@@ -73,7 +73,7 @@
       treino: "Treino", arquitetura: "Arquitetura", dados: "Dados", estado: "Estado", treinando: "Treinando agora", estavel: "Estável",
       planejado: "Planejado", progresso: "progresso",
       cfgTit: "Ajustes", aba1: "Geral", aba2: "Geração", aba3: "Dados", aba4: "Sobre",
-      lingua: "Idioma", sons: "Sons da interface", volume: "Volume", ceu: "Céu estrelado animado", movimento: "Movimento e efeitos",
+      lingua: "Idioma", sons: "Sons da interface", volume: "Volume", ceu: "Fundo animado", movimento: "Movimento e efeitos",
       passosL: "Passos", passosD: "Mais passos deixam a imagem mais limpa e demoram mais.", guidanceL: "Guidance", guidanceD: "O quanto a imagem segue o prompt.",
       sementeL: "Semente", sementeD: "Deixe vazio para uma semente aleatória. A mesma semente repete a imagem.", aleatoria: "aleatória",
       armazenamento: "Guardado neste aparelho", limpar: "Apagar todas as conversas", limparConf: "Clique de novo para apagar tudo", limpo: "Conversas apagadas",
@@ -766,49 +766,8 @@
   document.addEventListener("click", (e) => { if (e.target.closest("button, a, .opcao")) { /* o proprio botao ja toca o som */ } }, true);
   $$(".item, .novo, .pill, .cartao, .acao").forEach((b) => b.addEventListener("mouseenter", () => som("hover")));
 
-  // ---------- ceu estrelado ----------
-  const CEU = (() => {
-    const cv = $("ceu"), g = cv.getContext("2d");
-    let W = 0, H = 0, estrelas = [], cadentes = [], ligado = false, raf = 0, mx = 0, my = 0, alvoX = 0, alvoY = 0, prox = 0;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    function medir() {
-      W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(320, W * H / 5200));
-      estrelas = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random(), r: Math.random() * 1.3 + 0.2,
-        f: Math.random() * 6.28, v: 0.4 + Math.random() * 1.6, h: Math.random() < 0.15 ? 290 : Math.random() < 0.3 ? 220 : 0 }));
-    }
-    function quadro(ts) {
-      raf = requestAnimationFrame(quadro);
-      g.clearRect(0, 0, W, H);
-      mx += (alvoX - mx) * 0.04; my += (alvoY - my) * 0.04;
-      const s = ts / 1000;
-      for (const e of estrelas) {
-        const px = e.x + mx * (e.z * 14), py = e.y + my * (e.z * 14);
-        const a = 0.25 + 0.75 * Math.abs(Math.sin(s * e.v * 0.6 + e.f)) * (0.4 + e.z * 0.6);
-        g.globalAlpha = a; g.fillStyle = e.h ? `hsl(${e.h} 90% 85%)` : "#fff";
-        g.beginPath(); g.arc(px, py, e.r * (0.6 + e.z * 0.7), 0, 6.283); g.fill();
-        if (e.r > 1.3 && a > 0.8) { g.globalAlpha = a * 0.25; g.beginPath(); g.arc(px, py, e.r * 3.2, 0, 6.283); g.fill(); }
-      }
-      if (ts > prox) { prox = ts + 5000 + Math.random() * 9000; cadentes.push({ x: Math.random() * W * 0.8 + W * 0.2, y: Math.random() * H * 0.4, vida: 0 }); }
-      cadentes = cadentes.filter((c) => c.vida < 1);
-      for (const c of cadentes) {
-        c.vida += 0.016; const x = c.x - c.vida * 520, y = c.y + c.vida * 260;
-        const gr = g.createLinearGradient(x, y, x + 120, y - 60); gr.addColorStop(0, "rgba(255,230,255,.9)"); gr.addColorStop(1, "rgba(255,230,255,0)");
-        g.globalAlpha = Math.sin(c.vida * Math.PI); g.strokeStyle = gr; g.lineWidth = 1.4;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(x + 120, y - 60); g.stroke();
-      }
-      g.globalAlpha = 1;
-    }
-    function ligar(sim) {
-      ligado = sim && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      cancelAnimationFrame(raf); cv.style.opacity = sim ? 1 : 0;
-      if (ligado) raf = requestAnimationFrame(quadro); else if (sim) { quadro(0); cancelAnimationFrame(raf); }
-    }
-    addEventListener("resize", () => { medir(); if (!ligado && aj.ceu) { quadro(0); cancelAnimationFrame(raf); } });
-    medir();
-    return { ligar, mouse: (x, y) => { alvoX = (x / W - 0.5) * -2; alvoY = (y / H - 0.5) * -2; } };
-  })();
+  // ---------- fundo ----------
+  const CEU = { ligar: (sim) => document.body.classList.toggle("sem-ceu", !sim), mouse: () => {} };
 
   // ---------- icones ----------
   const ICONE = {

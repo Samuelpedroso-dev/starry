@@ -31,39 +31,44 @@ svg.i,.ic svg,button svg{width:18px;height:18px;flex:none}
 ::selection{background:rgba(180,108,255,.4)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(190,150,255,.16);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
 
-/* ceu */
-#ceu{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s}
-.nebulosa{position:fixed;inset:-20%;z-index:0;pointer-events:none;
-  background:radial-gradient(40% 35% at 78% 8%,rgba(155,92,255,.22),transparent 70%),
-             radial-gradient(35% 30% at 10% 90%,rgba(224,123,255,.14),transparent 70%),
-             radial-gradient(50% 40% at 50% 120%,rgba(91,59,255,.2),transparent 70%);
-  animation:deriva 28s ease-in-out infinite alternate}
-@keyframes deriva{to{transform:translate3d(-3%,2%,0) scale(1.06)}}
-.grao{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.luz-mouse{position:fixed;z-index:1;pointer-events:none;width:560px;height:560px;left:calc(var(--cx,50vw) - 280px);top:calc(var(--cy,50vh) - 280px);
-  background:radial-gradient(closest-side,rgba(160,100,255,.09),transparent);transition:left .25s linear,top .25s linear}
-body.sem-mov .nebulosa{animation:none}body.sem-mov .luz-mouse{display:none}
+/* fundo antigo, manchas de luz que se movem devagar e um ceu de pontos */
+.ceu{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:#06060f url("assets/ui/background/ambient-background.svg") center/cover no-repeat}
+.ceu::before{content:"";position:absolute;inset:0;opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),
+  radial-gradient(1.5px 1.5px at 38% 72%,#e9c6ff88,transparent),radial-gradient(1px 1px at 88% 64%,#fff5,transparent),
+  radial-gradient(1px 1px at 22% 88%,#fff5,transparent),radial-gradient(1.5px 1.5px at 58% 38%,#d7b6ff77,transparent),
+  radial-gradient(1px 1px at 94% 30%,#fff6,transparent),radial-gradient(1px 1px at 6% 52%,#fff4,transparent);
+  animation:cintila 7s ease-in-out infinite alternate}
+@keyframes cintila{to{opacity:.25}}
+.mancha{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;mix-blend-mode:screen}
+.m1{width:46vw;height:46vw;left:-12vw;bottom:-22vw;background:#6b22ff;animation:deriva1 22s ease-in-out infinite alternate}
+.m2{width:38vw;height:38vw;right:-10vw;top:-16vw;background:#c93df0;animation:deriva2 26s ease-in-out infinite alternate}
+.m3{width:30vw;height:30vw;left:40vw;top:30vh;background:#3a2bd8;opacity:.28;animation:deriva1 30s ease-in-out infinite alternate-reverse}
+@keyframes deriva1{to{transform:translate(8vw,-6vh) scale(1.12)}}
+@keyframes deriva2{to{transform:translate(-7vw,8vh) scale(.92)}}
+body.sem-ceu .ceu *,body.sem-ceu .ceu::before{animation-play-state:paused}
 body.sem-mov *{transition-duration:0s!important;animation-duration:0s!important}
 
 /* estrutura */
 .app{position:relative;z-index:2;display:grid;grid-template-columns:var(--lado) 1fr;height:100dvh;transition:grid-template-columns .45s var(--ease)}
-body[data-lado=fechado] .app{grid-template-columns:72px 1fr}
+body[data-lado=fechado] .app{grid-template-columns:60px 1fr}
 
 /* barra lateral */
 .lado{display:flex;flex-direction:column;gap:6px;padding:14px 12px;min-width:0;overflow:hidden;
   background:linear-gradient(180deg,rgba(14,11,28,.78),rgba(10,8,22,.6));backdrop-filter:blur(22px) saturate(140%);border-right:1px solid var(--linha)}
-.marca{display:flex;align-items:center;gap:10px;height:44px;padding:0 4px 0 6px}
+.marca{display:flex;align-items:center;gap:8px;height:44px;padding:0 4px 0 2px}
 .logo{width:34px;height:34px;flex:none;border-radius:11px;position:relative;display:grid;place-items:center;
   background:radial-gradient(circle at 30% 25%,#2a1d52,#0d0a1c 70%);box-shadow:0 0 0 1px var(--linha2),0 6px 24px -6px rgba(155,92,255,.7)}
 .logo svg{width:22px;height:22px;filter:drop-shadow(0 0 6px rgba(200,140,255,.8));animation:brilho 4s ease-in-out infinite}
 @keyframes brilho{50%{transform:scale(.86);filter:drop-shadow(0 0 12px rgba(230,170,255,1))}}
 .nome-marca{font:400 27px/1 var(--serif);letter-spacing:.01em;white-space:nowrap}
 .nome-marca i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-#recolher{margin-left:auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mudo);transition:.2s}
+#recolher{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;color:var(--mudo);transition:.2s}
 #recolher:hover{background:rgba(255,255,255,.06);color:var(--txt)}
 #recolher svg{transition:transform .4s var(--ease)}
 body[data-lado=fechado] #recolher svg{transform:scaleX(-1)}
+#recolher svg{width:19px;height:19px}
 .novo{display:flex;align-items:center;gap:10px;height:42px;padding:0 13px;margin:6px 0 4px;border-radius:13px;font-weight:600;white-space:nowrap;
   background:linear-gradient(135deg,rgba(180,108,255,.22),rgba(91,59,255,.14));box-shadow:inset 0 0 0 1px var(--linha2);transition:.25s var(--ease)}
 .novo:hover{background:linear-gradient(135deg,rgba(200,120,255,.34),rgba(91,59,255,.22));transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(220,170,255,.5),0 10px 30px -12px rgba(155,92,255,.9)}
@@ -103,9 +108,15 @@ body[data-lado=fechado] #recolher svg{transform:scaleX(-1)}
 .pe-lado{display:flex;gap:4px;padding-top:6px;border-top:1px solid var(--linha);margin-top:6px}
 .pe-lado .item{flex:1}
 /* recolhida */
-body[data-lado=fechado] .lado :is(.nome-marca,.rot-lado,.busca,#conversas,.treino,.item span,.novo span,.novo kbd,.item .ext){display:none}
-body[data-lado=fechado] .lado{padding:14px 10px}
-body[data-lado=fechado] .marca{flex-direction:column;height:auto;gap:8px;padding:0}
+body[data-lado=fechado] .lado :is(.marca .logo,.nome-marca,.rot-lado,.busca,#conversas,.treino,.item span,.novo span,.novo kbd,.item .ext){display:none}
+body[data-lado=fechado] .lado{padding:12px 10px;gap:4px}
+body[data-lado=fechado] :is(.item,.novo,#recolher){width:40px;height:40px;margin:0;border-radius:10px;background:none;box-shadow:none;transform:none}
+body[data-lado=fechado] :is(.item,.novo,#recolher):hover{background:rgba(255,255,255,.07)}
+body[data-lado=fechado] .lado .item.on{background:rgba(180,108,255,.16)!important;color:var(--txt)}
+body[data-lado=fechado] .novo svg{width:20px;height:20px}
+body[data-lado=fechado] .marca{height:40px;margin-bottom:6px}
+body[data-lado=fechado] .pe-lado{border-top:0}
+body[data-lado=fechado] .marca{justify-content:center;padding:0}
 body[data-lado=fechado] :is(.item,.novo){justify-content:center;padding:0}
 body[data-lado=fechado] .pe-lado{flex-direction:column;margin-top:auto}
 body[data-lado=fechado] .lado .espaco{flex:1}
@@ -153,16 +164,17 @@ body:not([data-vista=chat]) #titulo-conv{visibility:hidden}
 /* heroi */
 .heroi{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 0 20px}
 body.tem-feed .heroi{display:none}
-.orbe{position:relative;width:118px;height:118px;margin-bottom:26px}
-.orbe::before{content:"";position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 0deg,#F0A8FF,#6A4BFF,#B46CFF,#F0A8FF);filter:blur(16px);opacity:.75;animation:gira 7s linear infinite}
-.orbe::after{content:"";position:absolute;inset:10px;border-radius:50%;
-  background:radial-gradient(circle at 32% 28%,#fff 0,#f2c9ff 8%,#b46cff 30%,#4a28c8 62%,#150c34 100%);
-  box-shadow:inset -10px -14px 30px rgba(10,5,40,.8),0 0 50px rgba(180,108,255,.6)}
-.orbe .estrela{position:absolute;z-index:1;left:50%;top:50%;width:36px;height:36px;margin:-18px;background:#fff;filter:drop-shadow(0 0 10px #fff);animation:brilho 3.5s ease-in-out infinite}
+.orbe{position:relative;width:118px;height:118px;display:grid;place-items:center;margin-bottom:26px}
+.orbe::before{content:"";position:absolute;inset:-36px;border-radius:50%;background:radial-gradient(closest-side,rgba(170,70,255,.55),rgba(90,40,255,.18) 55%,transparent);
+  animation:halo 4s ease-in-out infinite}
+.orbe::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(230,160,255,.25);
+  border-top-color:rgba(255,200,255,.9);animation:gira 6s linear infinite}
+@keyframes halo{50%{transform:scale(1.15);opacity:.65}}
+.orbe img{position:relative;width:104px;height:104px;animation:flutua 6s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-6px) rotate(8deg)}}
 @keyframes gira{to{transform:rotate(360deg)}}
-.heroi h1{font:400 clamp(42px,6.2vw,76px)/1.02 var(--serif);letter-spacing:-.01em}
-.heroi h1 .g{font-style:italic;background:linear-gradient(100deg,#F6D7FF,#C26BFF 40%,#7B5CFF 70%,#F6D7FF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fluxo 6s linear infinite;padding-right:.06em}
+.heroi h1{font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.15;letter-spacing:-.015em}
+.heroi h1 .g{background:linear-gradient(90deg,#F7B9FF,#D14CFA,#9A7BFF,#F7B9FF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fluxo 5s linear infinite;filter:drop-shadow(0 0 14px rgba(210,80,250,.45))}
 @keyframes fluxo{to{background-position:-200% 0}}
 .heroi h1 span{display:inline-block;animation:sobe .9s var(--ease) both}
 .heroi h1 span:nth-child(2){animation-delay:.08s}.heroi h1 span:nth-child(3){animation-delay:.16s}
@@ -230,7 +242,6 @@ body.tem-feed .heroi{display:none}
 
 /* compositor */
 .compositor{flex:none;padding:6px 0 18px;position:relative;z-index:5}
-.compositor::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:40px;background:linear-gradient(transparent,var(--bg));opacity:.6;pointer-events:none}
 .moldura{position:relative;border-radius:24px;padding:1.5px;background:linear-gradient(var(--linha2),var(--linha))}
 .moldura::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;opacity:0;transition:opacity .4s;
   background:conic-gradient(from var(--ang,0deg),transparent 0 55%,#F0A8FF 70%,#6A4BFF 85%,transparent 100%);
@@ -387,7 +398,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
   .lado{position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-102%);transition:transform .4s var(--ease);background:rgba(12,9,24,.97)}
   body.lado-movel .lado{transform:none}
   body.lado-movel #veu{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.5);backdrop-filter:blur(3px)}
-  body[data-lado=fechado] .lado :is(.nome-marca,.rot-lado,.busca,#conversas,.treino,.item span,.novo span){display:revert}
+  body[data-lado=fechado] .lado :is(.marca .logo,.nome-marca,.rot-lado,.busca,#conversas,.treino,.item span,.novo span){display:revert}
   body[data-lado=fechado] .lado #conversas{display:block}body[data-lado=fechado] .lado .treino{display:block}body[data-lado=fechado] .busca{display:block}
   body[data-lado=fechado] .marca{flex-direction:row}body[data-lado=fechado] :is(.item,.novo){justify-content:flex-start;padding:0 13px}
   body[data-lado=fechado] .pe-lado{flex-direction:row}
@@ -408,22 +419,18 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
   .heroi p.sub{font-size:14.5px;margin-bottom:22px}
   #galeria-grade{columns:2 140px}
 }
-@media (max-height:720px) and (min-width:861px){.orbe{width:84px;height:84px;margin-bottom:16px}.heroi h1{font-size:clamp(38px,5vw,58px)}.heroi p.sub{margin:10px auto 20px}.cartoes{display:none}}
+@media (max-height:720px) and (min-width:861px){.orbe{width:90px;height:90px;margin-bottom:18px}.orbe img{width:80px;height:80px}.heroi p.sub{margin:10px auto 20px}.cartoes{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body data-vista="chat" data-lado="aberto">
-<canvas id="ceu" aria-hidden="true"></canvas>
-<div class="nebulosa" aria-hidden="true"></div>
-<div class="luz-mouse" aria-hidden="true"></div>
-<div class="grao" aria-hidden="true"></div>
+<div class="ceu" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span><span class="mancha m3"></span></div>
 
 <div class="app">
   <aside class="lado" aria-label="Sidebar">
     <div class="marca">
-      <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gl" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCEBFF"/><stop offset=".5" stop-color="#D08BFF"/><stop offset="1" stop-color="#7B5CFF"/></linearGradient></defs><path d="M32 4C34 24 40 30 60 32C40 34 34 40 32 60C30 40 24 34 4 32C24 30 30 24 32 4Z" fill="url(#gl)"/></svg></span>
+      <button id="recolher" data-t-title="recolherLado" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9 4.5v15M15.5 10l-2 2 2 2"/></svg></button><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gl" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCEBFF"/><stop offset=".5" stop-color="#D08BFF"/><stop offset="1" stop-color="#7B5CFF"/></linearGradient></defs><path d="M32 4C34 24 40 30 60 32C40 34 34 40 32 60C30 40 24 34 4 32C24 30 30 24 32 4Z" fill="url(#gl)"/></svg></span>
       <span class="nome-marca">Star<i>ry</i></span>
-      <button id="recolher" data-t-title="recolherLado" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9 4.5v15M15.5 10l-2 2 2 2"/></svg></button>
     </div>
     <button class="novo" id="novo" title="Ctrl K">{{ICON:plus}} <span data-t="novo">New chat</span><kbd>Ctrl K</kbd></button>
     <button class="item on" data-vista="chat">{{ICON:sparkles}} <span data-t="criar">Create</span></button>
@@ -464,7 +471,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
         <div class="rolar" id="rolagem">
           <div class="coluna">
             <div class="heroi">
-              <div class="orbe"><i class="estrela"></i></div>
+              <div class="orbe"><img src="assets/ui/decorative/plasma-orb.svg" alt=""></div>
               <h1><span data-t="heroA">What will you</span> <span class="g" data-t="heroB">dream</span> <span data-t="heroC">tonight?</span></h1>
               <p class="sub" data-t="heroSub">A 120 million parameter image model trained from scratch, running entirely on your own graphics card.</p>
               <div class="sug-cab"><span data-t="surpresa">Surprise me</span><button type="button" id="embaralhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3c5 0 5 10 10 10h3M17 14l3 3-3 3M4 17h3c1.5 0 2.5-.8 3.3-2M14 9c.8-1.2 1.8-2 3-2h3M17 4l3 3-3 3"/></svg><span data-t="embaralhar">Shuffle</span></button></div>
