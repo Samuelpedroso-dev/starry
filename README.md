@@ -1,11 +1,11 @@
 <div align="center">
 
-# MiniT2I
+# Starry
 
 **A text to image Diffusion Transformer trained from scratch on free GPUs, running entirely in your browser.**
 
-[![Live demo](https://img.shields.io/badge/Live%20demo-open-d97757?style=for-the-badge&labelColor=262624)](https://samuelpedroso-dev.github.io/minit2i/)
-[![Training dashboard](https://img.shields.io/badge/Training-live%20dashboard-7fb77e?style=for-the-badge&labelColor=262624)](https://samuelpedroso-dev.github.io/minit2i/painel.html)
+[![Live demo](https://img.shields.io/badge/Live%20demo-open-d97757?style=for-the-badge&labelColor=262624)](https://samuelpedroso-dev.github.io/starry/)
+[![Training dashboard](https://img.shields.io/badge/Training-live%20dashboard-7fb77e?style=for-the-badge&labelColor=262624)](https://samuelpedroso-dev.github.io/starry/painel.html)
 ![Version](https://img.shields.io/badge/version-0.2%20in%20training-c9d1d9?style=for-the-badge&labelColor=262624)
 ![License](https://img.shields.io/badge/license-MIT-c9d1d9?style=for-the-badge&labelColor=262624)
 
@@ -15,7 +15,7 @@
 
 ## Overview
 
-MiniT2I is a 120 million parameter Diffusion Transformer that I am training from zero, with no pretrained generator weights, on captioned photos from CC3M (2.9 million in the full set, about 938,000 distinct photos prepared so far). The generator is the part trained from scratch. It works on top of two pretrained models that stay frozen, a multilingual CLIP text encoder and the Stable Diffusion VAE, which give it the meaning of the prompt and the compressed image space. Training runs on the free tier of Google Colab, switching between accounts whenever a session ends, and every checkpoint is published automatically to the web page.
+Starry is a 120 million parameter Diffusion Transformer that I am training from zero, with no pretrained generator weights, on captioned photos from CC3M (2.9 million in the full set, about 938,000 distinct photos prepared so far). The generator is the part trained from scratch. It works on top of two pretrained models that stay frozen, a multilingual CLIP text encoder and the Stable Diffusion VAE, which give it the meaning of the prompt and the compressed image space. Training runs on the free tier of Google Colab, switching between accounts whenever a session ends, and every checkpoint is published automatically to the web page.
 
 Inference happens in the browser. You type a prompt in English or Portuguese, the page downloads the model once, and your own graphics card turns random noise into four 128 by 128 images through WebGPU. There is no inference server.
 
@@ -32,7 +32,7 @@ Inference happens in the browser. You type a prompt in English or Portuguese, th
 | Throughput | about 105 images per second on one Tesla T4 |
 | Remaining compute | about 22 GPU hours |
 
-Live numbers, real training photos and the activity of each transformer block are on the [training dashboard](https://samuelpedroso-dev.github.io/minit2i/painel.html).
+Live numbers, real training photos and the activity of each transformer block are on the [training dashboard](https://samuelpedroso-dev.github.io/starry/painel.html).
 
 ## What changed with more training
 
@@ -106,7 +106,7 @@ On cost, 256 x 256 means 256 image tokens instead of 64. Self attention grows 16
 
 ## Run it yourself
 
-Open the [live page](https://samuelpedroso-dev.github.io/minit2i/) in a recent Chrome or Edge with WebGPU. The first visit downloads about 480 MB, later visits load from the browser cache.
+Open the [live page](https://samuelpedroso-dev.github.io/starry/) in a recent Chrome or Edge with WebGPU. The first visit downloads about 480 MB, later visits load from the browser cache.
 
 To train, open `colab/geral.ipynb` in Google Colab with a T4 GPU and run all cells. With an `HF_TOKEN` secret, checkpoints and the web model go to Hugging Face, and without it they stay in Google Drive. If the session ends, run it again and it resumes from the last checkpoint.
 
