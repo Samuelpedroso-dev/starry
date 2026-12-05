@@ -15,7 +15,7 @@
 
 ## Overview
 
-MiniT2I is a 120 million parameter Diffusion Transformer that I am training from zero, with no pretrained generator weights, on captioned photos from CC3M (2.9 million in the full set, about 720,000 distinct photos prepared so far). The generator is the part trained from scratch. It works on top of two pretrained models that stay frozen, a multilingual CLIP text encoder and the Stable Diffusion VAE, which give it the meaning of the prompt and the compressed image space. Training runs on the free tier of Google Colab, switching between accounts whenever a session ends, and every checkpoint is published automatically to the web page.
+MiniT2I is a 120 million parameter Diffusion Transformer that I am training from zero, with no pretrained generator weights, on captioned photos from CC3M (2.9 million in the full set, about 938,000 distinct photos prepared so far). The generator is the part trained from scratch. It works on top of two pretrained models that stay frozen, a multilingual CLIP text encoder and the Stable Diffusion VAE, which give it the meaning of the prompt and the compressed image space. Training runs on the free tier of Google Colab, switching between accounts whenever a session ends, and every checkpoint is published automatically to the web page.
 
 Inference happens in the browser. You type a prompt in English or Portuguese, the page downloads the model once, and your own graphics card turns random noise into four 128 by 128 images through WebGPU. There is no inference server.
 
@@ -25,9 +25,9 @@ Inference happens in the browser. You type a prompt in English or Portuguese, th
 
 | | |
 |---|---|
-| Training step | 25,300 |
-| Images seen | 6.48 million of a 15 million target, about 43% (these are exposures, photos are revisited) |
-| Distinct photos in the training pool | about 720,000, growing as preprocessing continues |
+| Training step | 42,090 |
+| Images seen | 10.78 million of a 15 million target, about 72% (these are exposures, photos are revisited) |
+| Distinct photos in the training pool | about 938,000, growing as preprocessing continues |
 | Training loss (rectified flow) | 0.877, down from 0.90 at 2 million images |
 | Throughput | about 105 images per second on one Tesla T4 |
 | Remaining compute | about 22 GPU hours |
