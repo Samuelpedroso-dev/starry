@@ -477,21 +477,24 @@
   ];
   function desenharMenuModelo() {
     const m = MODELOS.find((x) => x.id === modo);
-    $("bt-modelo-nome").textContent = m ? `${m.nome} ${m.ver}` : "Starry";
-    const box = $("menu-modelo"); box.innerHTML = `<div class="menu-tit">${esc(t("escolherModelo"))}</div>`;
-    for (const x of MODELOS) {
-      const indisponivel = x.futuro || (x.id === "geral" && !GERAL_REPO);
-      const b = document.createElement("button"); b.type = "button";
-      b.className = "opcao" + (x.id === modo ? " on" : "") + (indisponivel ? " off" : "");
-      b.innerHTML = `<span class="op-txt"><b>${x.nome} <em>${x.ver}</em></b><small>${esc(x.desc[aj.lingua] || x.desc.en)}</small></span>
-        ${x.futuro ? `<span class="selo">${esc(t("embreve"))}</span>` : x.id === modo ? ICONE.check : ""}`;
-      if (!indisponivel) b.onclick = () => { mudarModo(x.id); fecharMenus(); };
-      box.appendChild(b);
+    const nome = m ? `${m.nome} ${m.ver}` : "Starry";
+    $("bt-modelo-nome").textContent = nome; $("bt-modelo2-nome").textContent = nome;
+    for (const box of [$("menu-modelo"), $("menu-modelo2")]) {
+      box.innerHTML = `<div class="menu-tit">${esc(t("escolherModelo"))}</div>`;
+      for (const x of MODELOS) {
+        const indisponivel = x.futuro || (x.id === "geral" && !GERAL_REPO);
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "opcao" + (x.id === modo ? " on" : "") + (indisponivel ? " off" : "");
+        b.innerHTML = `<span class="op-txt"><b>${x.nome} <em>${x.ver}</em></b><small>${esc(x.desc[aj.lingua] || x.desc.en)}</small></span>
+          ${x.futuro ? `<span class="selo">${esc(t("embreve"))}</span>` : x.id === modo ? ICONE.check : ""}`;
+        if (!indisponivel) b.onclick = () => { mudarModo(x.id); fecharMenus(); };
+        box.appendChild(b);
+      }
+      const h = document.createElement("button"); h.type = "button"; h.className = "opcao rodape";
+      h.innerHTML = `${ICONE.grade}<span>${esc(t("hub"))}</span>${ICONE.seta}`;
+      h.onclick = () => { fecharMenus(); mostrarVista("hub"); };
+      box.appendChild(h);
     }
-    const h = document.createElement("button"); h.type = "button"; h.className = "opcao rodape";
-    h.innerHTML = `${ICONE.grade}<span>${esc(t("hub"))}</span>${ICONE.seta}`;
-    h.onclick = () => { fecharMenus(); mostrarVista("hub"); };
-    box.appendChild(h);
   }
   function desenharHub() {
     const box = $("hub-grade"); if (!box) return; box.innerHTML = "";
@@ -646,12 +649,15 @@
   };
 
   // ---------- menus e ajustes ----------
-  function fecharMenus() { $("menu-modelo").classList.remove("on"); $("bt-modelo").setAttribute("aria-expanded", "false"); }
-  $("bt-modelo").onclick = (e) => {
-    e.stopPropagation(); const ab = !$("menu-modelo").classList.contains("on");
-    $("menu-modelo").classList.toggle("on", ab); $("bt-modelo").setAttribute("aria-expanded", String(ab)); som(ab ? "abrir" : "fechar");
-  };
-  $("menu-modelo").onclick = (e) => e.stopPropagation();
+  const PARES = [["bt-modelo", "menu-modelo"], ["bt-modelo2", "menu-modelo2"]];
+  function fecharMenus() { PARES.forEach(([b, m]) => { $(m).classList.remove("on"); $(b).setAttribute("aria-expanded", "false"); }); }
+  PARES.forEach(([bid, mid]) => {
+    $(bid).onclick = (e) => {
+      e.stopPropagation(); const ab = !$(mid).classList.contains("on"); fecharMenus();
+      $(mid).classList.toggle("on", ab); $(bid).setAttribute("aria-expanded", String(ab)); som(ab ? "abrir" : "fechar");
+    };
+    $(mid).onclick = (e) => e.stopPropagation();
+  });
   document.addEventListener("click", fecharMenus);
 
   function abrirConfig(aba = "geral") {
@@ -779,6 +785,17 @@
     check: '<svg class="check-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     grade: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
   };
+
+  // ---------- movimento extra ----------
+  document.addEventListener("pointermove", (e) => {
+    if (!aj.movimento) return;
+    const al = e.target.closest?.("#gerar, .novo, .bt-modelo, .cartao");
+    $$(".magnetico").forEach((x) => { if (x !== al) { x.style.transform = ""; x.classList.remove("magnetico"); } });
+    if (!al || al.disabled) return;
+    const r = al.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+    al.classList.add("magnetico"); al.style.transform = `translate(${dx * 8}px,${dy * 8}px)`;
+  }, { passive: true });
+  $("rolagem").addEventListener("scroll", () => document.documentElement.style.setProperty("--rolou", Math.min(1, $("rolagem").scrollTop / 300)), { passive: true });
 
   // ---------- partida ----------
   async function iniciar() {

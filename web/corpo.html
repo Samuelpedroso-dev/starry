@@ -6,7 +6,7 @@
 <meta name="description" content="Starry, a text to image model trained from scratch, running entirely in your browser.">
 <meta name="theme-color" content="#07060f">
 <title>Starry</title>
-<link rel="icon" href="assets/ui/star.svg">
+<link rel="icon" href="assets/ui/decorative/plasma-orb.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -58,9 +58,8 @@ body[data-lado=fechado] .app{grid-template-columns:60px 1fr}
 .lado{display:flex;flex-direction:column;gap:6px;padding:14px 12px;min-width:0;overflow:hidden;
   background:linear-gradient(180deg,rgba(14,11,28,.78),rgba(10,8,22,.6));backdrop-filter:blur(22px) saturate(140%);border-right:1px solid var(--linha)}
 .marca{display:flex;align-items:center;gap:8px;height:44px;padding:0 4px 0 2px}
-.logo{width:34px;height:34px;flex:none;border-radius:11px;position:relative;display:grid;place-items:center;
-  background:radial-gradient(circle at 30% 25%,#2a1d52,#0d0a1c 70%);box-shadow:0 0 0 1px var(--linha2),0 6px 24px -6px rgba(155,92,255,.7)}
-.logo svg{width:22px;height:22px;filter:drop-shadow(0 0 6px rgba(200,140,255,.8));animation:brilho 4s ease-in-out infinite}
+.logo{width:36px;height:36px;flex:none;position:relative}
+.logo img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 10px rgba(190,110,255,.7));animation:flutua 6s ease-in-out infinite}
 @keyframes brilho{50%{transform:scale(.86);filter:drop-shadow(0 0 12px rgba(230,170,255,1))}}
 .nome-marca{font:400 27px/1 var(--serif);letter-spacing:.01em;white-space:nowrap}
 .nome-marca i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -130,16 +129,20 @@ body[data-lado=fechado] .lado .espaco{flex:1}
 .seletor{position:relative}
 #bt-modelo{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px 0 10px;border-radius:13px;font-weight:600;transition:.2s}
 #bt-modelo:hover,#bt-modelo[aria-expanded=true]{background:rgba(255,255,255,.06)}
-#bt-modelo .estrela{width:20px;height:20px}
+.mini-orbe{width:24px;height:24px;flex:none;filter:drop-shadow(0 0 6px rgba(190,110,255,.7))}
 #bt-modelo .chev{width:16px;height:16px;color:var(--sutil);transition:transform .3s var(--ease)}
 #bt-modelo[aria-expanded=true] .chev{transform:rotate(180deg)}
 .estrela{display:inline-block;width:14px;height:14px;flex:none;background:var(--grad);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C34 24 40 30 60 32C40 34 34 40 32 60C30 40 24 34 4 32C24 30 30 24 32 4Z'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C34 24 40 30 60 32C40 34 34 40 32 60C30 40 24 34 4 32C24 30 30 24 32 4Z'/%3E%3C/svg%3E") center/contain no-repeat}
-#menu-modelo{position:absolute;top:calc(100% + 8px);left:0;width:340px;padding:8px;border-radius:18px;
-  background:rgba(16,12,32,.94);backdrop-filter:blur(24px);box-shadow:0 0 0 1px var(--linha2),0 30px 80px -20px rgba(0,0,0,.9),0 0 60px -20px rgba(155,92,255,.5);
+#menu-modelo,#menu-modelo2{position:absolute;top:calc(100% + 8px);left:0;width:340px;padding:8px;border-radius:18px;
+  background:rgba(14,10,28,.985);backdrop-filter:blur(24px);box-shadow:0 0 0 1px var(--linha2),0 30px 80px -20px rgba(0,0,0,.9),0 0 60px -20px rgba(155,92,255,.5);
   opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:.22s var(--ease)}
-#menu-modelo.on{opacity:1;transform:none;pointer-events:auto}
+#menu-modelo.on,#menu-modelo2.on{opacity:1;transform:none;pointer-events:auto}
+#menu-modelo2{top:auto;bottom:calc(100% + 10px);transform-origin:bottom left;transform:translateY(6px) scale(.98)}
+.seletor-comp .chev{width:15px;height:15px;color:var(--sutil);transition:transform .3s var(--ease)}
+.seletor-comp #bt-modelo2[aria-expanded=true] .chev{transform:rotate(180deg)}
+.seletor-comp .mini-orbe{width:20px;height:20px}
 .menu-tit{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sutil);padding:8px 10px 6px}
 .opcao{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;transition:.15s}
 .opcao:hover{background:rgba(255,255,255,.06)}
@@ -370,7 +373,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 .campo{height:36px;width:180px;border-radius:11px;border:1px solid var(--linha);background:rgba(255,255,255,.04);color:var(--txt);padding:0 12px;font:13px var(--mono);outline:none}
 .campo:focus{border-color:var(--a2)}
 .sobre-marca{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.sobre-marca .logo{width:52px;height:52px;border-radius:16px}.sobre-marca .logo svg{width:32px;height:32px}
+.sobre-marca .logo{width:56px;height:56px}
 .sobre-marca b{font:400 34px var(--serif)}
 .painel-aba p{color:var(--mudo);line-height:1.65}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -409,17 +412,24 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
   #sugestoes,.cartoes{grid-template-columns:1fr}
   .cartoes .cartao:nth-child(n+2){display:none}
   .grade{grid-template-columns:repeat(2,1fr)}
-  .acao .rot{display:none}
+  .acao .rot,#bt-modelo2-nome{display:none}
   .janela{grid-template-columns:1fr;max-height:88dvh}
   .abas{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--linha);padding:12px}
   .abas h3{display:none}
   .linha-cfg{flex-wrap:wrap}.faixa{min-width:0;width:100%}
-  #menu-modelo{width:min(340px,calc(100vw - 20px))}
+  #menu-modelo,#menu-modelo2{width:min(340px,calc(100vw - 20px))}
   .nav-caixa{top:auto;bottom:20px}
   .heroi p.sub{font-size:14.5px;margin-bottom:22px}
   #galeria-grade{columns:2 140px}
 }
 @media (max-height:720px) and (min-width:861px){.orbe{width:90px;height:90px;margin-bottom:18px}.orbe img{width:80px;height:80px}.heroi p.sub{margin:10px auto 20px}.cartoes{display:none}}
+.lado{animation:deslizaL .8s var(--ease) both}.topo{animation:desceT .8s .1s var(--ease) both}.compositor{animation:sobeC .9s .25s var(--ease) both}
+@keyframes deslizaL{from{opacity:0;transform:translateX(-24px)}}@keyframes desceT{from{opacity:0;transform:translateY(-14px)}}@keyframes sobeC{from{opacity:0;transform:translateY(26px)}}
+.magnetico{transition:transform .15s ease-out!important}
+.moldura{transition:transform .5s var(--ease)}.moldura:focus-within{transform:translateY(-2px)}
+.heroi h1 .g{position:relative}
+.item,.novo,.opcao,.bt,.conv{position:relative;overflow:hidden}
+.ceu .m1,.ceu .m2{transform:translateY(calc(var(--rolou,0)*-30px))}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -429,7 +439,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 <div class="app">
   <aside class="lado" aria-label="Sidebar">
     <div class="marca">
-      <button id="recolher" data-t-title="recolherLado" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9 4.5v15M15.5 10l-2 2 2 2"/></svg></button><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gl" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCEBFF"/><stop offset=".5" stop-color="#D08BFF"/><stop offset="1" stop-color="#7B5CFF"/></linearGradient></defs><path d="M32 4C34 24 40 30 60 32C40 34 34 40 32 60C30 40 24 34 4 32C24 30 30 24 32 4Z" fill="url(#gl)"/></svg></span>
+      <button id="recolher" data-t-title="recolherLado" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9 4.5v15M15.5 10l-2 2 2 2"/></svg></button><span class="logo"><img src="assets/ui/decorative/plasma-orb.svg" alt=""></span>
       <span class="nome-marca">Star<i>ry</i></span>
     </div>
     <button class="novo" id="novo" title="Ctrl K">{{ICON:plus}} <span data-t="novo">New chat</span><kbd>Ctrl K</kbd></button>
@@ -457,13 +467,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
     <header class="topo">
       <button class="bt-icone" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <div class="seletor">
-        <button id="bt-modelo" aria-haspopup="true" aria-expanded="false"><i class="estrela"></i><span id="bt-modelo-nome">Starry</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button id="bt-modelo" aria-haspopup="true" aria-expanded="false"><img class="mini-orbe" src="assets/ui/decorative/plasma-orb.svg" alt=""><span id="bt-modelo-nome">Starry</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div id="menu-modelo" role="menu"></div>
       </div>
       <div id="titulo-conv" class="vazio" spellcheck="false" title="Rename"></div>
       <span class="espaco-m"></span>
       <button class="bt-icone" id="exportar-conv" data-t-title="exportarConv" title="Download this chat" disabled>{{ICON:download}}</button>
-      <button class="bt-icone" data-abrir-config="geral" data-t-title="ajustes" title="Settings">{{ICON:settings}}</button>
     </header>
 
     <div class="vistas">
@@ -492,9 +501,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
               <form id="form" autocomplete="off">
                 <textarea id="prompt" rows="1" disabled data-t-ph="ph" placeholder="Describe the image you want to see"></textarea>
                 <div class="linha-acoes">
+                  <div class="seletor seletor-comp"><button type="button" class="acao" id="bt-modelo2" aria-haspopup="true" aria-expanded="false"><img class="mini-orbe" src="assets/ui/decorative/plasma-orb.svg" alt=""><span id="bt-modelo2-nome">Starry</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="menu-modelo2" class="menu-flut" role="menu"></div></div>
                   <button type="button" class="acao" id="surpresa">{{ICON:bulb}} <span class="rot" data-t="surpresa">Surprise me</span></button>
                   <button type="button" class="acao" id="bt-palavras" hidden>{{ICON:book}} <span class="rot" data-t="palavras">Words</span></button>
-                  <button type="button" class="acao" data-abrir-config="geracao" data-t-title="ajustes">{{ICON:settings}}</button>
                   <div class="direita">
                     <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
                     <button type="button" id="bt-voz" data-t-title="vozTit" title="Speak your prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
@@ -562,7 +571,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
         <div class="linha-cfg"><div class="rot"><b data-t="limpar">Delete every chat</b></div><button class="bt" id="limpar-tudo" data-t="limpar">Delete every chat</button></div>
       </div>
       <div class="painel-aba" id="aba-sobre">
-        <div class="sobre-marca"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C34 24 40 30 60 32C40 34 34 40 32 60C30 40 24 34 4 32C24 30 30 24 32 4Z" fill="url(#gl)"/></svg></span><b>Starry</b></div>
+        <div class="sobre-marca"><span class="logo"><img src="assets/ui/decorative/plasma-orb.svg" alt=""></span><b>Starry</b></div>
         <p data-t="sobreTxt"></p>
         <div class="atalhos"><div><kbd>Enter</kbd> <span data-t="gerarTit">Generate</span></div><div><kbd>Ctrl K</kbd> <span data-t="novo">New chat</span></div><div><kbd>Ctrl ,</kbd> <span data-t="ajustes">Settings</span></div><div><kbd>← →</kbd> <span data-t="galeria">Gallery</span></div></div>
         <div class="links">
