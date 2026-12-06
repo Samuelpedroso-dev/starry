@@ -5,7 +5,7 @@
  <radialGradient id="violet" cx="50%" cy="50%" r="50%"><stop stop-color="#762BFF" stop-opacity=".52"/><stop offset=".55" stop-color="#5220C9" stop-opacity=".19"/><stop offset="1" stop-color="#5220C9" stop-opacity="0"/></radialGradient>
  <radialGradient id="pink" cx="50%" cy="50%" r="50%"><stop stop-color="#F15DDF" stop-opacity=".43"/><stop offset="1" stop-color="#F15DDF" stop-opacity="0"/></radialGradient>
  <linearGradient id="ribbon" x1=".08" y1=".25" x2=".92" y2=".8"><stop stop-color="#3426B8" stop-opacity="0"/><stop offset=".28" stop-color="#5946FF" stop-opacity=".55"/><stop offset=".62" stop-color="#B33DFF" stop-opacity=".8"/><stop offset=".82" stop-color="#FF71E8"/><stop offset="1" stop-color="#6B38FF" stop-opacity="0"/></linearGradient>
- <filter id="blur80"><feGaussianBlur stdDeviation="80"/></filter><filter id="blur28"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="blur80" filterUnits="userSpaceOnUse" x="-600" y="-600" width="4600" height="3100"><feGaussianBlur stdDeviation="80"/></filter><filter id="blur28" filterUnits="userSpaceOnUse" x="-600" y="-600" width="4600" height="3100"><feGaussianBlur stdDeviation="28"/></filter>
 </defs>
 <rect width="3344" height="1882" fill="url(#base)"/>
 <ellipse cx="270" cy="1660" rx="650" ry="360" fill="url(#violet)" filter="url(#blur28)"/>
