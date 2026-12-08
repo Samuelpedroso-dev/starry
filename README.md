@@ -133,4 +133,8 @@ python -m http.server                             # then open localhost:8000
 
 The code is MIT, see [LICENSE](LICENSE). The license does not cover the training data. CC3M photos belong to their owners and are only referenced through the public dataset, never redistributed here.
 
-Built by [Samuel Pedroso](https://github.com/Samuelpedroso-dev).
+<div align="center">
+
+Built by [Samuel Pedroso](https://github.com/Samuelpedroso-dev) · [LinkedIn](https://linkedin.com/in/samuelpedroso)
+
+</div>
